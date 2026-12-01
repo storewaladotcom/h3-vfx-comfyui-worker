@@ -28,3 +28,9 @@ COPY extra_model_paths.yaml /comfyui/extra_model_paths.yaml
 
 # Include smoke-test input clip in ComfyUI's input directory
 COPY sample_clip.mp4 /comfyui/input/sample_clip.mp4
+
+# Persist ComfyUI outputs to the Runpod Network Volume (/runpod-volume/output)
+RUN rm -rf /comfyui/output && ln -s /runpod-volume/output /comfyui/output
+
+# Ensure /runpod-volume/output exists at runtime before starting the worker
+CMD ["bash", "-c", "mkdir -p /runpod-volume/output && if [ -x /start.sh ]; then exec /start.sh; else exec /src/start.sh; fi"]
