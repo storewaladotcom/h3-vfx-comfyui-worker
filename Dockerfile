@@ -25,3 +25,6 @@ RUN cd /comfyui/custom_nodes && \
 
 # Map Runpod Network Volume model subdirectories (/runpod-volume/models/...)
 COPY extra_model_paths.yaml /comfyui/extra_model_paths.yaml
+
+# Include smoke-test input clip in ComfyUI's input directory
+COPY sample_clip.mp4 /comfyui/input/sample_clip.mp4
